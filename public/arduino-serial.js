@@ -1,4 +1,4 @@
-import {parseSpectrumLine} from './arduino-spectrum.js';
+import {parseSpectrumLine} from './arduino-spectrum.js?v=spectrumfix2';
 // Web Serial: one newline-delimited RMS reading per frame, in relative dBFS.
 export function parseArduinoLine(line){
   const m=/^SG,(-?\d+(?:\.\d+)?)$/.exec(line.trim());
