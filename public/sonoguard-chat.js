@@ -1,7 +1,7 @@
 
-import { tr, getLanguage } from './sonoguard-i18n.js';
+import { tr, getLanguage } from './sonoguard-i18n.js?v=freeze5';
 import { firebaseConfig } from './firebase-config.js';
-import { consultarSonoGuardIA } from './sonoguard-ai-client.js';
+import { consultarSonoGuardIA } from './sonoguard-ai-client.js?v=freeze5';
 import { getApps, initializeApp } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-app.js';
 import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js';
 

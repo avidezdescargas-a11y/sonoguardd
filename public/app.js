@@ -1,6 +1,6 @@
 import {adcSpectrum,SAMPLE_RATE} from './arduino-spectrum.js?v=spectrumfix2';
 import {openArduino,requestArduinoPort} from './arduino-serial.js?v=spectrumfix2';
-import {tr,getLanguage} from './sonoguard-i18n.js';
+import {tr,getLanguage} from './sonoguard-i18n.js?v=freeze5';
 import { backend, subscribeAuth, subscribeState, login, register, logout, resetPassword } from './firebase-service.js';
 import {relativeIndex,fromRelativeIndex,positiveValue,positiveUnit,positiveLabel,historyLevel,displayHistoryText} from './audio-display.js';
 'use strict';

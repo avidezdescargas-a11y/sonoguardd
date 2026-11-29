@@ -1,5 +1,5 @@
 
-import { getLanguage } from './sonoguard-i18n.js';
+import { getLanguage } from './sonoguard-i18n.js?v=freeze5';
 import { SONOGUARD_WORKER_URL } from './sonoguard-ai-config.js';
 
 export async function consultarSonoGuardIA(

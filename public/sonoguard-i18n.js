@@ -466,10 +466,13 @@ function applyTree(root){
 }
 function updateButtons(){
   document.querySelectorAll('.sg-lang-toggle').forEach(btn=>{
-    btn.textContent=lang==='es'?'🌐 EN':'🌐 ES';
-    btn.setAttribute('aria-label',lang==='es'?'Switch to English':'Cambiar a español');
-    btn.title=lang==='es'?'Switch to English':'Cambiar a español';
-    btn.setAttribute('aria-pressed',String(lang==='en'));
+    const label=lang==='es'?'🌐 EN':'🌐 ES';
+    const description=lang==='es'?'Switch to English':'Cambiar a español';
+    if(btn.textContent!==label)btn.textContent=label;
+    if(btn.getAttribute('aria-label')!==description)btn.setAttribute('aria-label',description);
+    if(btn.title!==description)btn.title=description;
+    const pressed=String(lang==='en');
+    if(btn.getAttribute('aria-pressed')!==pressed)btn.setAttribute('aria-pressed',pressed);
   });
 }
 let observer;
