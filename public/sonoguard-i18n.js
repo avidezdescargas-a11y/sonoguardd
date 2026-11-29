@@ -3,6 +3,13 @@
  * Text changes are cosmetic; Firestore data, acoustic values and place names remain untouched.
  */
 const translated = {
+  "Conectar Arduino UNO":"Connect Arduino UNO",
+  "Arduino: espectro no disponible":"Arduino: spectrum unavailable",
+  "Arduino: sin datos":"Arduino: no data",
+  "● EN VIVO · ARDUINO UNO":"● LIVE · ARDUINO UNO",
+  "Arduino UNO: esperando datos del sensor por USB.":"Arduino UNO: waiting for sensor data over USB.",
+  "Monitoreo detenido. Dispositivo liberado.":"Monitoring stopped. Device released.",
+  "SONOGUARD · Prototipo académico · Micrófono PC y Arduino UNO por USB.":"SONOGUARD · Academic prototype · PC microphone and Arduino UNO over USB.",
   "TU SONIDO. TU COMUNIDAD.": "YOUR SOUND. YOUR COMMUNITY.",
   "Que suene bien.": "Let it sound good.",
   "Que se viva mejor.": "Live better.",
