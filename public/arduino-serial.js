@@ -5,9 +5,13 @@ export function parseArduinoLine(line){
   if(!m)return null;
   const n=Number(m[1]);return Number.isFinite(n)&&n>=-100&&n<=0?n:null;
 }
-export async function openArduino(onSample,onError){
-  if(!navigator.serial)throw Error('Web Serial requires Chrome or Edge on a computer (HTTPS or localhost).');
-  const port=await navigator.serial.requestPort();
+export function requestArduinoPort(){
+  if(!globalThis.isSecureContext)throw Error('Abre SonoGuard mediante HTTPS o localhost.');
+  if(!navigator.serial)throw Error('Web Serial no disponible. Usa Chrome o Edge de escritorio.');
+  return navigator.serial.requestPort();
+}
+export async function openArduino(onSample,onError,selectedPort){
+  const port=selectedPort ?? await requestArduinoPort();
   await port.open({baudRate:115200});
   let closing=false;const reader=port.readable.getReader();
   const decoder=new TextDecoder();let buffer='';
