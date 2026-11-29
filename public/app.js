@@ -39,7 +39,17 @@ c.fillStyle='#080e12';c.fillRect(left,top,pw,ph);
 for(let db=0;db>=-100;db-=10){let yy=y(db);c.strokeStyle=db%20===0?'#38424a':'#202a32';c.lineWidth=1;c.beginPath();c.moveTo(left,yy);c.lineTo(w-right,yy);c.stroke();c.fillStyle='#a1b3bf';c.font='10px ui-monospace,monospace';c.fillText(relativeIndex(db).toFixed(0),5,yy+4)}
 eqFrequencies.forEach((f,i)=>{let lo=f/Math.pow(2,1/6),hi=f*Math.pow(2,1/6),a=Math.max(1,Math.ceil(lo/binHz)),b=Math.min(data.length-1,Math.floor(hi/binHz)),v=-110;for(let j=a;j<=b;j++)if(Number.isFinite(data[j]))v=Math.max(v,data[j]);if(!available[i])v=-110;eqValues[i]=v;eqPeaks[i]=Math.max(v,eqPeaks[i]-.6)});eqMeasured=available;eqVisual=eqValues.slice();if(mode==='arduino'&&data.length&&Math.max(...eqValues)>-109){for(let i=0;i<eqVisual.length;i++){if(available[i])continue;let l=i-1,r=i+1;while(l>=0&&!available[l])l--;while(r<available.length&&!available[r])r++;if(l>=0&&r<available.length)eqVisual[i]=eqValues[l]+(eqValues[r]-eqValues[l])*(i-l)/(r-l);else if(l>=0)eqVisual[i]=Math.max(-110,eqValues[l]-4*(i-l));else if(r<available.length)eqVisual[i]=Math.max(-110,eqValues[r]-3*(r-i));}}const maxValue=Math.max(...eqValues),dominantIndex=maxValue>-109?eqValues.indexOf(maxValue):-1;eqFrequencies.forEach((f,i)=>{const pos=visible.indexOf(i);if(pos<0)return;const v=eqVisual[i],x=left+pos*bw+3,barw=bw-6;
 if(i===dominantIndex){c.fillStyle='#ffce6525';c.fillRect(left+pos*bw,top,bw,ph);c.strokeStyle='#ffce65';c.lineWidth=2;c.strokeRect(left+pos*bw+1,top+1,bw-2,ph-2)}if(i===selectedBand){c.fillStyle='#7bedc012';c.fillRect(left+pos*bw,top,bw,ph)}
-for(let db=-108;db<0;db+=3){let yy=y(db+3),sh=ph*3/110-2;c.fillStyle=db>=-12?'#4b2228':db>=-30?'#493d22':'#15352c';if(v>=db)c.fillStyle=!available[i]?'#a195d8':db>=-12?'#ff6576':db>=-30?'#f0c66c':'#65e6b1';c.fillRect(x,yy,barw,Math.max(1,sh))}
+
+for(let db=-108;db<0;db+=3){
+  let yy=y(db+3),sh=ph*3/110-2;
+
+  c.fillStyle=db>=-12?'#4b2228':db>=-30?'#493d22':'#15352c';
+
+  if(v>=db)c.fillStyle=db>=-12?'#ff6576':db>=-30?'#f0c66c':'#65e6b1';
+
+  c.fillRect(x,yy,barw,Math.max(1,sh));
+}
+
 if(eqPeaks[i]>-109){c.fillStyle='#e2f8ed';c.fillRect(x,y(eqPeaks[i]),barw,2)}
 });$('bandButtons').querySelectorAll('button').forEach((btn,i)=>{btn.classList.toggle('dominant-band',i===dominantIndex);btn.title=eqFrequencies[i]+' Hz · '+(!available[i]?tr('Simulación visual, no medida')+' · ':'')+relativeIndex(eqVisual[i]).toFixed(1)+' índice /100'+(i===dominantIndex?' · mayor nivel':'')});if(dominantIndex>=0){c.fillStyle='#ffce65';c.font='bold 10px system-ui';c.textAlign='center';c.fillText('▼',left+(visible.indexOf(dominantIndex)+.5)*bw,12);c.textAlign='left'}const threshold=fromRelativeIndex(Number($('bandLimit').value));if(Number.isFinite(threshold)&&threshold>=-110&&threshold<=0){c.setLineDash([5,4]);c.strokeStyle='#ffb567';c.beginPath();c.moveTo(left,y(threshold));c.lineTo(w-right,y(threshold));c.stroke();c.setLineDash([])}updateBandReadout()}
 let seriesAmbient=false;
