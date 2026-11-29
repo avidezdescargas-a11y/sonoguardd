@@ -3,7 +3,10 @@
  * Text changes are cosmetic; Firestore data, acoustic values and place names remain untouched.
  */
 const translated = {
+  "Simulación visual, no medida":"Visual simulation, not measured",
+  "Arduino UNO · Verde/amarillo/rojo: medición disponible. Violeta: simulación visual, no medida. No genera alertas.":"Arduino UNO · Green/yellow/red: available measurement. Purple: visual simulation, not measured. Does not trigger alerts.",
   "Conectar Arduino UNO":"Connect Arduino UNO",
+  "Arduino UNO · Vista compacta de bandas disponibles (hasta 3,15 kHz). Las bandas no resueltas se ocultan.":"Arduino UNO · Compact view of available bands (up to 3.15 kHz). Unresolved bands are hidden.",
   "Banda fuera de resolución Arduino":"Band outside Arduino resolution",
   "Arduino: espectro no disponible":"Arduino: spectrum unavailable",
   "Arduino: sin datos":"Arduino: no data",
