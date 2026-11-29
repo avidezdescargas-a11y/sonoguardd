@@ -4,6 +4,7 @@
  */
 const translated = {
   "Conectar Arduino UNO":"Connect Arduino UNO",
+  "Banda fuera de resolución Arduino":"Band outside Arduino resolution",
   "Arduino: espectro no disponible":"Arduino: spectrum unavailable",
   "Arduino: sin datos":"Arduino: no data",
   "● EN VIVO · ARDUINO UNO":"● LIVE · ARDUINO UNO",
